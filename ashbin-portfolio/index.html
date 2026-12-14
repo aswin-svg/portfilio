@@ -6,14 +6,17 @@
 <meta name="description" content="Web design and travel photography by Ashbin Timalsina.">
 <title>Ashbin Timalsina — Web design & photography</title>
 <link rel="stylesheet" href="style.css">
+<script src="intro.js"></script>
+<script src="anime.umd.min.js" defer></script>
 <script src="motion.js" defer></script>
 </head>
-<body>
+<body id="top">
+<div class="monogram-intro" aria-hidden="true">at.</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
 <a class="monogram" href="#main" aria-label="Ashbin Timalsina, home">at.</a>
 <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#journal">Journal</a><a href="#about">About</a></nav>
-<a class="github" href="https://github.com/aswin-svg"target="_blank" rel="noopener">GitHub</a>
+<a class="github" href="https://github.com/aswin-svg" target="_blank" rel="noopener noreferrer">GitHub</a>
 </header>
 <main id="main">
 <section class="hero wrap" aria-labelledby="hero-title">
@@ -31,35 +34,113 @@
 <div class="wrap">
 <p class="eyebrow">Selected work</p>
 <h2>Snap <em>&amp;</em> Snack</h2>
-<p class="lede">A home for travel, food, and everyday stories. I built a place to read the latest posts, find something in the archive, or browse the photo gallery.</p>
+<p class="lede">I designed and built Snap &amp; Snack, a travel and food journal that brings stories and photography together.</p>
+<div class="case-context" aria-label="Project overview">
+  <div><h3>My role</h3><p>I designed and built the site, including the homepage, searchable archive, and photo gallery.</p></div>
+  <div><h3>Behind the build</h3><p>The homepage gives first-time readers a featured story to start with. I put search alongside it so returning readers can go straight to a place or story they already have in mind.</p></div>
+</div>
 <div class="work-story">
-<div class="preview" data-scene="0">
-<span class="preview-label">Project walkthrough · illustrative previews</span>
-<div class="scene scene-home"><img src="cover.JPG" alt=""><div><small>Travel, food &amp; lifestyle</small><strong>Snap &amp; Snack</strong></div></div>
-<div class="scene scene-archive"><strong>Post archive</strong><span class="search">Search posts</span><span class="categories">Travel　 Food　 Lifestyle</span><img src="hills.webp" alt=""></div>
-<div class="scene scene-gallery"><strong>Photo gallery</strong><div><img src="pach.JPG" alt=""><img src="mountain.JPG" alt=""><img src="cover.JPG" alt=""></div></div>
+<div class="preview-column">
+<div class="preview" id="project-preview" data-scene="0">
+<span class="preview-label">Feature preview</span>
+<div class="scene scene-home"><img src="snap-homepage.png" width="1440" height="960" alt="Snap &amp; Snacks homepage with the headline Good food. Great places., a search bar, and links to Travel, Food, Lifestyle, and Photography."></div>
+<div class="scene scene-archive" aria-hidden="true">
+  <strong>Post archive</strong>
+  <span class="search"><span data-search-query>Pokhara</span></span>
+  <ul class="archive-results">
+    <li data-search-match>Pokhara — The Beautiful City of Lakes and Mountains</li>
+    <li data-search-other>Momo — Nepal’s Most Loved Street Food</li>
+    <li data-search-other>Discovering Boudhanath</li>
+  </ul>
+</div>
+<div class="scene scene-gallery"><strong>Photo gallery</strong><div><img src="pach.webp" alt=""><img src="mountain.webp" alt=""><img src="cover.webp" alt=""></div></div>
+</div>
+<div class="scene-controls" role="group" aria-label="Choose what to preview" hidden>
+  <button type="button" data-pick-scene="0" aria-pressed="true" aria-controls="project-preview">Homepage</button>
+  <button type="button" data-pick-scene="1" aria-pressed="false" aria-controls="project-preview">Search</button>
+  <button type="button" data-pick-scene="2" aria-pressed="false" aria-controls="project-preview">Gallery</button>
+</div>
 </div>
 <div class="beats">
-<article data-step="0"><h3>Find a story</h3><p>The homepage puts featured and recent posts within easy reach.</p></article>
-<article data-step="1"><h3>Dig into the archive</h3><p>Search the posts or narrow the list by category.</p></article>
-<article data-step="2"><h3>Browse the photos</h3><p>Open an image from the gallery for a closer look.</p></article>
+<article data-step="0"><h3>Find a story</h3><p>A featured story gives readers a place to start, with recent posts nearby for browsing. <a href="https://snapandsnacks.com/" target="_blank" rel="noopener noreferrer">Open the homepage</a>.</p></article>
+<article data-step="1"><h3>Dig into the archive</h3><p>Search helps readers find a story they remember. Categories give them a way to browse. <a href="https://snapandsnacks.com/blog" target="_blank" rel="noopener noreferrer">Try the archive</a>.</p></article>
+<article data-step="2"><h3>Browse the photos</h3><p>The gallery keeps several photos in view, and opening one gives it room to breathe. <a href="https://snapandsnacks.com/gallery" target="_blank" rel="noopener noreferrer">Open the gallery</a>.</p></article>
 </div>
 </div>
-<div class="links"><a class="button dark" href="https://snapandsnacks.com/" target="_blank" rel="noopener noreferrer">Visit Snap &amp; Snack</a><a href="https://github.com/aswin-svg/snapandsnack"
-    >View source</a></div>
+<div class="links"><a class="button dark" href="https://snapandsnacks.com/" target="_blank" rel="noopener noreferrer">Visit Snap &amp; Snack</a><a href="https://github.com/aswin-svg/snapandsnack" target="_blank" rel="noopener noreferrer">View source</a></div>
 </div>
 </section>
+<section class="work"><div class="wrap"><article class="fileroom-project" id="fileroom" aria-labelledby="fileroom-title">
+  <div>
+    <h3 id="fileroom-title">FileRoom</h3>
+    <p>A set of free tools for everyday PDF and image tasks. You can merge, split, or compress PDFs, and resize, compress, or convert images. The tools run in your browser.</p>
+    <div class="links">
+      <a class="button dark" href="https://trpnepal.com/" target="_blank" rel="noopener noreferrer">Visit FileRoom</a>
+      <a href="https://github.com/aswin-svg/Fileroom" target="_blank" rel="noopener noreferrer">View source</a>
+    </div>
+    <a class="fileroom-visual" href="https://trpnepal.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit FileRoom"><img src="fileroom-preview.png" width="1200" height="630" loading="lazy" alt="FileRoom’s blue cover for its free PDF and image tools"></a>
+  </div>
+  <div class="fileroom-demo">
+    <p class="eyebrow">Interactive walkthrough</p>
+    <div class="scene-controls" role="group" aria-label="Choose a FileRoom preview" hidden>
+      <button type="button" data-file-scene="file-home" aria-controls="file-home" aria-pressed="true">Homepage</button>
+      <button type="button" data-file-scene="file-merge" aria-controls="file-merge" aria-pressed="false">Merge PDFs</button>
+      <button type="button" data-file-scene="file-resize" aria-controls="file-resize" aria-pressed="false">Resize image</button>
+    </div>
+    <section class="file-panel" id="file-home">
+      <h4>Find the tool you need</h4>
+      <p>FileRoom groups its tools by file type so you can start with the task you came to do.</p>
+      <dl class="fileroom-tools">
+        <div><dt>PDF tools</dt><dd>Merge, split, and compress</dd></div>
+        <div><dt>Image tools</dt><dd>Resize, compress, and convert</dd></div>
+      </dl>
+    </section>
+    <section class="file-panel" id="file-merge" hidden>
+      <h4>Merge two PDFs</h4>
+      <p>Sample files: <code>itinerary.pdf</code> and <code>tickets.pdf</code>.</p>
+      <button class="button dark" type="button" data-run-merge>Simulate merge</button>
+      <p class="file-result" role="status"></p>
+    </section>
+    <section class="file-panel" id="file-resize" hidden>
+      <h4>Resize an image</h4>
+      <p>Choose a width for a sample 1600 × 1200 image.</p>
+      <form class="file-resize-form">
+        <label for="demo-width">Output width</label>
+        <select id="demo-width" name="width"><option value="1200">1200 px</option><option value="800">800 px</option><option value="400">400 px</option></select>
+        <button class="button dark" type="submit">Preview size</button>
+      </form>
+      <p class="file-result" role="status"></p>
+    </section>
+    <p class="file-note">This walkthrough uses sample files. Open FileRoom to process your own.</p>
+  </div>
+</article></div></section>
 <section class="journal wrap" id="journal">
 <p class="eyebrow">Travel journal</p><h2>From the road</h2>
-<p>Illustrative images for now. My trip photos and notes will go here.</p>
+<article aria-labelledby="mountain-story">
+<h3 id="mountain-story">From first light to sunset</h3>
+<p>I like how the mountains change with the light. These three frames follow that change, from the first light over the hills to a view from the summit and the last light at sunset.</p>
 <div class="contact-sheet">
-<button type="button"><img src="first.jpg" alt="Layers of hills in warm morning light" loading="lazy"><span>Hills at dawn</span></button>
-<button type="button"><img src="final1.jpg" alt="Light falling into a brick courtyard" loading="lazy"><span>Top of the Mountain</span></button>
-<button type="button"><img src="sunset.JPG" alt="Marigolds and their shadows" loading="lazy"><span>Sunset at the Mountain</span></button>
+<button type="button"><img src="first.webp" alt="Layers of hills in warm morning light" loading="lazy"><span>Hills at dawn</span></button>
+<button type="button"><img src="final1.webp" alt="View from a mountain summit" loading="lazy"><span>From the summit</span></button>
+<button type="button"><img src="sunset.webp" alt="Sunset in the mountains" loading="lazy"><span>Mountain sunset</span></button>
 </div>
+</article>
 </section>
 </main>
-<footer id="about"><div class="wrap foot"><div><p class="eyebrow">About</p><h2>Hi, I’m Ashbin.</h2></div><div><p>I enjoy designing websites, exploring new places, and taking photos along the way.</p><a href="https://github.com/aswin-svg" target="_blank" rel="noopener">Find me on GitHub</a></div></div></footer>
+<footer id="about">
+  <div class="wrap foot">
+    <div><p class="eyebrow">About</p><h2>Hi, I’m Ashbin.</h2></div>
+    <div>
+      <p>I enjoy designing websites, exploring new places, and taking photos along the way.</p>
+      <p class="contact-note">Have a website in mind? I’d love to hear about it, especially if it’s about travel, food, or something creative.</p>
+      <div class="links about-links">
+        <a class="button cream" href="https://snapandsnacks.com/contact" target="_blank" rel="noopener noreferrer">Get in touch</a>
+        <a href="https://github.com/aswin-svg" target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
 <dialog id="photo" aria-labelledby="photo-title"><form method="dialog"><button class="button cream">Close</button></form><img alt=""><h3 id="photo-title"></h3></dialog>
+<a class="back-to-top" href="#top" aria-label="Back to top" hidden>↑</a>
 </body>
 </html>
