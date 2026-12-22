@@ -422,3 +422,8 @@ dialog[open].photo-from-print img { animation: none; }
 .project-links .project-visit { font-weight: 700; text-decoration: none; }
 .project-links .project-source { color: #5e4857; text-decoration-thickness: 1px; }
 .project-links .project-visit:hover, .project-links .project-visit:focus-visible { text-decoration: underline; }
+
+.file-merge-screen { margin: .75rem 0 1rem; }
+.file-merge-screen a { display: block; border-radius: .6rem; }
+.file-merge-screen img { width: 100%; height: auto; border-radius: inherit; }
+.file-merge-screen figcaption { margin-top: .4rem; font-size: .82rem; color: #5e4857; }
