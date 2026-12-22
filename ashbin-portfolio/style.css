@@ -310,3 +310,53 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
   transition: none;
 }
 dialog[open].photo-from-print img { animation: none; }
+
+.journal article[aria-labelledby="mountain-story"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.journal-cover {
+  display: grid;
+  position: relative;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: .85rem;
+  color: var(--paper);
+  text-decoration: none;
+}
+.journal-cover img, .journal-cover > span { grid-area: 1 / 1; }
+.journal-cover img {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 22vw, 17rem);
+  object-fit: cover;
+  object-position: center 55%;
+}
+.journal-cover > span {
+  justify-self: start;
+  margin: clamp(.75rem, 3vw, 1.5rem);
+  padding: .7rem 1rem;
+  border-radius: 2rem;
+  background: var(--night);
+}
+.journal-cover:hover > span { background: var(--paper); color: var(--ink); }
+.journal-story-details .contact-sheet {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 1.5vw, 1rem);
+  margin-top: 1rem;
+}
+.journal-story-details .contact-sheet img { aspect-ratio: 4 / 3; }
+.journal-story-details .contact-sheet button span { font-size: .85rem; }
+
+.photo-frame { touch-action: pan-y pinch-zoom; overflow: hidden; user-select: none; }
+#photo .photo-frame img { display: block; height: min(54vh, 560px); }
+.photo-controls { display: flex; align-items: center; justify-content: space-between; gap: .45rem; margin-top: .85rem; }
+.photo-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) {
+  .journal article[aria-labelledby="mountain-story"] { grid-template-columns: 1fr; }
+  .journal-story-details .contact-sheet { margin-bottom: .2rem; }
+
+}

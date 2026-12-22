@@ -137,12 +137,18 @@
 <section class="journal wrap" id="journal">
 <p class="eyebrow">Travel journal</p><h2>From the road</h2>
 <article aria-labelledby="mountain-story">
+<a class="journal-cover" href="first.webp">
+  <img src="first.webp" alt="Layers of hills in warm morning light" loading="lazy">
+  <span>View photo story <span aria-hidden="true">→</span></span>
+</a>
+<div class="journal-story-details">
 <h3 id="mountain-story">From first light to sunset</h3>
 <p>I like how the mountains change with the light. These three frames follow that change, from the first light over the hills to a view from the summit and the last light at sunset.</p>
 <div class="contact-sheet">
 <button type="button"><img src="first.webp" alt="Layers of hills in warm morning light" loading="lazy"><span>Hills at dawn</span></button>
 <button type="button"><img src="final1.webp" alt="View from a mountain summit" loading="lazy"><span>From the summit</span></button>
 <button type="button"><img src="sunset.webp" alt="Sunset in the mountains" loading="lazy"><span>Mountain sunset</span></button>
+</div>
 </div>
 </article>
 </section>
@@ -160,7 +166,16 @@
     </div>
   </div>
 </footer>
-<dialog id="photo" aria-labelledby="photo-title"><form method="dialog"><button class="button cream">Close</button></form><img alt=""><h3 id="photo-title"></h3></dialog>
+<dialog id="photo" aria-labelledby="photo-title">
+  <form method="dialog"><button class="button cream">Close</button></form>
+  <div class="photo-frame"><img alt="" draggable="false"></div>
+  <h3 id="photo-title"></h3>
+  <div class="photo-controls">
+    <button class="button cream" type="button" data-photo-direction="-1">Previous</button>
+    <span class="photo-count" role="status"></span>
+    <button class="button cream" type="button" data-photo-direction="1">Next</button>
+  </div>
+</dialog>
 <a class="back-to-top" href="#top" aria-label="Back to top" hidden>↑</a>
 </body>
 </html>

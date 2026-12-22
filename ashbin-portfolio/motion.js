@@ -109,9 +109,86 @@ scheduleScene();
 const viewer = document.querySelector("#photo");
 const viewerImage = viewer.querySelector("img");
 const viewerTitle = viewer.querySelector("h3");
+const prints = [...document.querySelectorAll(".contact-sheet button")];
+const cover = document.querySelector(".journal-cover");
+const photoFrame = viewer.querySelector(".photo-frame");
+const photoCount = viewer.querySelector(".photo-count");
 let photoAnimation;
+let currentPhoto = 0;
+let swipe;
+
+function showPhoto(index) {
+  currentPhoto = index;
+  const print = prints[index];
+  const image = print.querySelector("img");
+  viewerImage.src = image.currentSrc || image.src;
+  viewerImage.alt = image.alt;
+  viewerTitle.textContent = print.querySelector("span").textContent;
+  photoCount.textContent = (index + 1) + " of " + prints.length;
+}
+
+function movePhoto(direction) {
+  photoAnimation?.cancel();
+  showPhoto((currentPhoto + direction + prints.length) % prints.length);
+  if (!reduceMotion.matches) {
+    photoAnimation = viewerImage.animate([
+      { opacity: .45, transform: "translateX(" + (direction * 16) + "px)" },
+      { opacity: 1, transform: "none" },
+    ], { duration: 240, easing: "ease-out" });
+  }
+}
+
+viewer.querySelectorAll("[data-photo-direction]").forEach((button) => {
+  button.addEventListener("click", () => movePhoto(Number(button.dataset.photoDirection)));
+});
+
+viewer.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+
+photoFrame.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  photoFrame.setPointerCapture(event.pointerId);
+});
+photoFrame.addEventListener("pointerup", (event) => {
+  if (swipe?.id !== event.pointerId) return;
+  const x = event.clientX - swipe.x;
+  const y = event.clientY - swipe.y;
+  swipe = undefined;
+  if (Math.abs(x) >= 40 && Math.abs(x) > Math.abs(y) * 1.25) movePhoto(x < 0 ? 1 : -1);
+});
+photoFrame.addEventListener("lostpointercapture", () => { swipe = undefined; });
+
+function openPhoto(index, source) {
+  const origin = source.getBoundingClientRect();
+  showPhoto(index);
+  const shouldAnimate = !reduceMotion.matches;
+  viewer.classList.toggle("photo-from-print", shouldAnimate);
+  viewer.showModal();
+  if (shouldAnimate) {
+    const destination = viewerImage.getBoundingClientRect();
+    if (!destination.width || !destination.height) return;
+    const offset = [origin.left - destination.left, origin.top - destination.top];
+    const scale = [origin.width / destination.width, origin.height / destination.height];
+    photoAnimation = viewerImage.animate([
+      { transformOrigin: "top left", transform: "translate(" + offset.join("px, ") + "px) scale(" + scale.join(", ") + ")" },
+      { transformOrigin: "top left", transform: "none" },
+    ], { duration: 390, easing: "cubic-bezier(.2,.75,.25,1)" });
+  }
+}
+
+cover.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openPhoto(0, cover.querySelector("img"));
+});
 viewer.addEventListener("close", () => photoAnimation?.cancel());
-document.querySelectorAll(".contact-sheet button").forEach((button) => {
+prints.forEach((button, index) => {
   const image = button.querySelector("img");
   let pointer;
   let dragged = false;
@@ -151,21 +228,7 @@ document.querySelectorAll(".contact-sheet button").forEach((button) => {
       dragged = false;
       return;
     }
-    const origin = image.getBoundingClientRect();
-    viewerImage.src = image.currentSrc || image.src;
-    viewerImage.alt = image.alt;
-    viewerTitle.textContent = button.querySelector("span").textContent;
-    const shouldAnimate = !reduceMotion.matches;
-    viewer.classList.toggle("photo-from-print", shouldAnimate);
-    viewer.showModal();
-    if (shouldAnimate) {
-      const destination = viewerImage.getBoundingClientRect();
-      if (!destination.width || !destination.height) return;
-      photoAnimation = viewerImage.animate([
-        { transformOrigin: "top left", transform: `translate(${origin.left - destination.left}px, ${origin.top - destination.top}px) scale(${origin.width / destination.width}, ${origin.height / destination.height})` },
-        { transformOrigin: "top left", transform: "none" },
-      ], { duration: 390, easing: "cubic-bezier(.2,.75,.25,1)" });
-    }
+    openPhoto(index, image);
   });
 });
 
