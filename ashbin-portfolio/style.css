@@ -360,3 +360,50 @@ dialog[open].photo-from-print img { animation: none; }
   .journal-story-details .contact-sheet { margin-bottom: .2rem; }
 
 }
+
+.work-index {
+  scroll-margin-top: 1.5rem;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+.work-index h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); margin-bottom: 1.25rem; }
+.work-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 3vw, 2rem);
+}
+.work-index-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid #594150;
+  border-radius: .9rem;
+  background: #201a25;
+  text-decoration: none;
+  transition: border-color .2s, background .2s;
+}
+.work-index-card:hover, .work-index-card:focus-visible {
+  border-color: var(--pink);
+  background: #302433;
+}
+.work-index-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: .85rem .85rem 0 0;
+  background: var(--paper);
+}
+.work-index-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem clamp(.85rem, 2vw, 1.35rem);
+}
+.work-index-caption h3 { font: 400 clamp(1.75rem, 3vw, 2.6rem)/1.1 var(--serif); }
+.work-index-caption p { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+.work-index-caption > span { color: var(--pink); font-size: 1.45rem; }
+#fileroom { scroll-margin-top: 1.2rem; }
+@media (max-width: 560px) {
+  .work-index-grid { grid-template-columns: 1fr; }
+}
