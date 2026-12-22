@@ -442,3 +442,14 @@ dialog[open].photo-from-print img { animation: none; }
 .contact-card h2 + p { margin-top: .75rem; max-width: 36ch; }
 .foot .contact-card .button { display: inline-flex; gap: .4rem; margin-top: 1rem; color: var(--ink); }
 .contact-card .contact-destination { margin-top: .45rem; color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 700px) {
+  .bar nav { gap: calc(clamp(.8rem, 3vw, 2.5rem) - .5rem); }
+  .bar nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: .25rem;
+  }
+}
