@@ -73,7 +73,7 @@ dialog img{max-height:66vh;width:100%;object-fit:contain}
 dialog h3{margin-top:.65rem;text-align:center}
 @keyframes enter{from{opacity:0;transform:translateY(.25em)}}
 @keyframes portrait-in{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:700px){.hero{min-height:690px;grid-template-columns:1fr;align-items:end}.hero::before{background:linear-gradient(0deg,#1a151e 6%,#1a151ece 24%,transparent 59%)}.portrait{inset:0 0 24%}.portrait img{filter:brightness(.95) saturate(.85)}.hero-copy{padding:1.55rem}.hero-copy p{margin:1rem 0}.work-story{grid-template-columns:1fr;gap:1rem}.preview{top:.75rem;z-index:1}.beats article{min-height:22vh}.contact-sheet{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{min-height:clamp(25rem, calc(100svh - 6.5rem), 35rem);grid-template-columns:1fr;align-items:end}.hero::before{background:linear-gradient(0deg,#1a151e 6%,#1a151ece 24%,transparent 59%)}.portrait{inset:0 0 24%}.portrait img{filter:brightness(.95) saturate(.85)}.hero-copy{padding:clamp(1rem, 5vw, 1.55rem)}.hero-copy h1{font-size:clamp(3.2rem, 12vw, 4.6rem)}.hero-copy p{margin:.8rem 0}.work-story{grid-template-columns:1fr;gap:1rem}.preview{top:.75rem;z-index:1}.beats article{min-height:22vh}.contact-sheet{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portrait img{filter:brightness(.92)}}
 
 /* Motion for the introduction, project walkthrough and photo viewer. */
@@ -213,6 +213,7 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
 .preview-column { position: sticky; top: 12vh; min-width: 0; }
 .preview-column .preview { position: relative; top: auto; }
 .scene-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.preview-column .scene-controls:not([hidden]) { margin: 0 0 .65rem; }
 .scene-controls button { min-height: 44px; padding: .5rem .85rem; border: 1px solid #8a6578; border-radius: 1.5rem; background: transparent; color: var(--ink); }
 .scene-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .journal article { margin-top: 1.5rem; }
@@ -221,6 +222,7 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
 @media (max-width: 700px) {
   .preview-column { position: static; }
   .work-story .beats article { min-height: auto; padding-block: 1rem; }
+  .work-story:has(.scene-controls:not([hidden])) .beats article:not(.current) { display: none; }
 }
 
 .scene-home img { width: 101.2%; max-width: none; height: auto; min-height: 100%; object-position: top left; filter: none; }
