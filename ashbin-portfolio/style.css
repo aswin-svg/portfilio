@@ -294,10 +294,13 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
   background: #fff8f4;
   font: .82rem/1.2 ui-monospace, monospace;
 }
+.merge-stage span { white-space: nowrap; }
+.merge-stage .merge-input:nth-child(1) { grid-column: 1; }
+.merge-stage .merge-input:nth-child(2) { grid-column: 2; }
 .merge-output {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, 12rem);
+  min-width: min(100%, 11rem);
   visibility: hidden;
 }
 .merge-stage.merged .merge-input { visibility: hidden; }
@@ -423,9 +426,9 @@ dialog[open].photo-from-print img { animation: none; }
 .project-links .project-visit:hover, .project-links .project-visit:focus-visible { text-decoration: underline; }
 
 .file-merge-screen { margin: .75rem 0 1rem; }
-.file-merge-screen a { display: block; border-radius: .6rem; }
+.file-merge-screen > a, .file-merge-screen picture { display: block; border-radius: .6rem; }
 .file-merge-screen img { width: 100%; height: auto; border-radius: inherit; }
-.file-merge-screen figcaption { margin-top: .4rem; font-size: .82rem; color: #5e4857; }
+.file-merge-screen figcaption { display: flex; flex-wrap: wrap; gap: .2rem .65rem; margin-top: .4rem; font-size: .82rem; color: #5e4857; }
 
 .foot { align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
 .about-copy > p:not(.eyebrow) { margin-top: .85rem; color: var(--muted); }
