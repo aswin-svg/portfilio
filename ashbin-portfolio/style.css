@@ -153,11 +153,11 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
     background: var(--night);
     color: var(--pink);
     font: italic clamp(5rem, 17vw, 12rem)/1 var(--serif);
-    animation: monogram-exit 1.8s cubic-bezier(.65, 0, .25, 1) both;
+    animation: monogram-exit 1.8s var(--motion-out) both;
   }
   .play-intro .hero h1 span { animation-delay: 1.47s; }
   .play-intro .hero h1 span + span { animation-delay: 1.57s; }
-  .play-intro .hero .portrait { animation-delay: 1.69s; }
+  .play-intro .hero .portrait { animation-delay: 1.55s; }
   .play-intro .hero .hero-copy p { animation-delay: 1.99s; }
   .play-intro .hero .hero-copy .button { animation-delay: 2.12s; }
   .hero .hero-copy .button:focus-visible { animation: none; }
@@ -165,8 +165,8 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
 }
 @keyframes monogram-exit {
   0% { opacity: 0; }
-  16%, 52% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 1; transform: translateY(-100%); visibility: hidden; }
+  16%, 62% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); visibility: hidden; }
 }
 .back-to-top:not([hidden]) {
   display: grid;
@@ -277,3 +277,36 @@ dialog[open] img { animation: photo-rise .40s both var(--motion-out); }
 @media(max-width:700px){.fileroom-project{grid-template-columns:1fr}}
 
 .fileroom-project .case-context h3 { font: 700 1rem/1.3 var(--sans); margin: 0 0 .35rem; }
+
+.merge-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin: .85rem 0;
+}
+.merge-stage span {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  min-height: 3.4rem;
+  padding: .45rem;
+  border-radius: .65rem;
+  border: 1px solid #b999a8;
+  background: #fff8f4;
+  font: .82rem/1.2 ui-monospace, monospace;
+}
+.merge-output {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 12rem);
+  visibility: hidden;
+}
+.merge-stage.merged .merge-input { visibility: hidden; }
+.merge-stage.merged .merge-output { visibility: visible; background: #e8b8ca; }
+.contact-sheet button { touch-action: pan-y pinch-zoom; }
+.contact-sheet button img { user-select: none; -webkit-user-drag: none; }
+.contact-sheet button.dragging img {
+  transform: translateX(var(--drag-x, 0px)) rotate(var(--drag-tilt, 0deg));
+  transition: none;
+}
+dialog[open].photo-from-print img { animation: none; }

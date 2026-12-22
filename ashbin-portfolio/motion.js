@@ -24,7 +24,7 @@ const searchMatch = archiveStep.querySelector("[data-search-match]");
 const otherResults = archiveStep.querySelectorAll("[data-search-other]");
 const searchTerm = searchQuery.textContent;
 const searchState = { letters: 0, filter: 0, focus: 0 };
-const searchTimeline = window.anime?.createTimeline({ autoplay: false })
+const searchTimeline = window.anime?.createTimeline({ autoplay: false, onUpdate: renderSearch })
   .add(searchState, { letters: searchTerm.length, duration: 440, ease: "linear" }, 0)
   .add(searchState, { filter: 1, duration: 220, ease: "outQuad" }, 420)
   .add(searchState, { focus: 1, duration: 260, ease: "outQuad" }, 620);
@@ -39,6 +39,12 @@ sceneButtons.forEach((button) => {
   button.addEventListener("click", () => {
     selectedScene = button.dataset.pickScene;
     updateScene();
+    if (selectedScene === "1" && searchTimeline) {
+      if (reduceMotion.matches) finishSearch();
+      else searchTimeline.restart();
+    } else {
+      searchTimeline?.pause();
+    }
   });
 });
 
@@ -55,19 +61,35 @@ function updateScene() {
     active = steps[Number(selectedScene ?? "0")];
   }
   preview.dataset.scene = active.dataset.step;
+  preview.querySelectorAll(".scene").forEach((scene, index) => {
+    scene.setAttribute("aria-hidden", String(index !== Number(active.dataset.step)));
+  });
   sceneButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.pickScene === active.dataset.step));
   });
   steps.forEach((step) => step.classList.toggle("current", step === active));
 
-  if (active.dataset.step === "1" && searchTimeline) {
+  if (active.dataset.step === "1" && searchTimeline && selectedScene === undefined) {
     const bounds = active.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, (threshold - bounds.top) / Math.max(1, bounds.height * .82)));
-    searchTimeline.seek(searchTimeline.duration * (reduceMotion.matches || selectedScene !== undefined || compactWalkthrough.matches ? 1 : progress));
-    searchQuery.textContent = searchTerm.slice(0, Math.round(searchState.letters));
-    otherResults.forEach((result) => { result.style.opacity = 1 - searchState.filter; });
-    searchMatch.style.setProperty("--result-focus", searchState.focus);
+    searchTimeline.seek(searchTimeline.duration * (reduceMotion.matches ? 1 : progress));
+    renderSearch();
   }
+}
+
+function renderSearch() {
+  searchQuery.textContent = searchTerm.slice(0, Math.round(searchState.letters));
+  otherResults.forEach((result) => {
+    result.style.opacity = 1 - searchState.filter;
+    result.toggleAttribute("inert", searchState.filter >= .99);
+  });
+  searchMatch.style.setProperty("--result-focus", searchState.focus);
+}
+
+function finishSearch() {
+  searchTimeline.pause();
+  searchTimeline.seek(searchTimeline.duration);
+  renderSearch();
 }
 
 function scheduleScene() {
@@ -78,37 +100,133 @@ function scheduleScene() {
 
 addEventListener("scroll", scheduleScene, { passive: true });
 addEventListener("resize", scheduleScene);
-reduceMotion.addEventListener("change", scheduleScene);
+reduceMotion.addEventListener("change", () => {
+  if (reduceMotion.matches && selectedScene === "1" && searchTimeline) finishSearch();
+  scheduleScene();
+});
 scheduleScene();
 
 const viewer = document.querySelector("#photo");
 const viewerImage = viewer.querySelector("img");
 const viewerTitle = viewer.querySelector("h3");
+let photoAnimation;
+viewer.addEventListener("close", () => photoAnimation?.cancel());
 document.querySelectorAll(".contact-sheet button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const image = button.querySelector("img");
+  const image = button.querySelector("img");
+  let pointer;
+  let dragged = false;
+
+  button.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || reduceMotion.matches) return;
+    pointer = { id: event.pointerId, x: event.clientX };
+    dragged = false;
+  });
+
+  button.addEventListener("pointermove", (event) => {
+    if (pointer?.id !== event.pointerId) return;
+    const distance = event.clientX - pointer.x;
+    if (!dragged && Math.abs(distance) < 7) return;
+    if (!dragged) button.setPointerCapture(event.pointerId);
+    dragged = true;
+    button.classList.add("dragging");
+    button.style.setProperty("--drag-x", Math.max(-18, Math.min(18, distance * .32)) + "px");
+    button.style.setProperty("--drag-tilt", Math.max(-7, Math.min(7, distance * .15)) + "deg");
+  });
+
+  function release(event) {
+    if (pointer?.id !== event.pointerId) return;
+    pointer = undefined;
+    button.classList.remove("dragging");
+  }
+
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("lostpointercapture", release);
+  button.addEventListener("pointerleave", (event) => {
+    if (!dragged) release(event);
+  });
+
+  button.addEventListener("click", (event) => {
+    if (event.detail && dragged) {
+      dragged = false;
+      return;
+    }
+    const origin = image.getBoundingClientRect();
     viewerImage.src = image.currentSrc || image.src;
     viewerImage.alt = image.alt;
     viewerTitle.textContent = button.querySelector("span").textContent;
+    const shouldAnimate = !reduceMotion.matches;
+    viewer.classList.toggle("photo-from-print", shouldAnimate);
     viewer.showModal();
+    if (shouldAnimate) {
+      const destination = viewerImage.getBoundingClientRect();
+      if (!destination.width || !destination.height) return;
+      photoAnimation = viewerImage.animate([
+        { transformOrigin: "top left", transform: `translate(${origin.left - destination.left}px, ${origin.top - destination.top}px) scale(${origin.width / destination.width}, ${origin.height / destination.height})` },
+        { transformOrigin: "top left", transform: "none" },
+      ], { duration: 390, easing: "cubic-bezier(.2,.75,.25,1)" });
+    }
   });
 });
 
 const fileDemo = document.querySelector(".fileroom-demo");
 const fileChoices = [...fileDemo.querySelectorAll("[data-file-scene]")];
+const mergeStage = fileDemo.querySelector(".merge-stage");
+const mergeButton = fileDemo.querySelector("[data-run-merge]");
+const mergeResult = fileDemo.querySelector("#file-merge .file-result");
+let mergeAnimations = [];
+
+function resetMerge() {
+  mergeAnimations.forEach((animation) => animation.cancel());
+  mergeAnimations = [];
+  mergeStage.classList.remove("merged");
+  mergeResult.textContent = "";
+  mergeButton.textContent = "Simulate merge";
+}
+
 fileDemo.querySelector(".scene-controls").hidden = false;
 fileChoices.forEach((choice) => {
   choice.addEventListener("click", () => {
+    const enteringMerge = choice.dataset.fileScene === "file-merge" && choice.getAttribute("aria-pressed") === "false";
+    if (choice.dataset.fileScene !== "file-merge") resetMerge();
     fileChoices.forEach((button) => {
       const selected = button === choice;
       button.setAttribute("aria-pressed", String(selected));
       document.getElementById(button.dataset.fileScene).hidden = !selected;
     });
+    if (enteringMerge) mergeButton.click();
   });
 });
-fileDemo.querySelector("[data-run-merge]").addEventListener("click", (event) => {
-  event.currentTarget.closest("section").querySelector(".file-result").textContent =
-    "Demo result: trip-packet.pdf combines the two sample files in order.";
+mergeButton.addEventListener("click", async () => {
+  resetMerge();
+  if (!reduceMotion.matches) {
+    const inputs = [...mergeStage.querySelectorAll(".merge-input")];
+    const output = mergeStage.querySelector(".merge-output");
+    const target = output.getBoundingClientRect();
+    const center = target.left + target.width / 2;
+    const motion = { duration: 600, easing: "cubic-bezier(.3,.02,.2,1)" };
+    const running = inputs.map((input, index) => {
+      const bounds = input.getBoundingClientRect();
+      const shift = center - bounds.left - bounds.width / 2;
+      return input.animate([
+        { transform: "none", opacity: 1 },
+        { transform: `translateX(${index === 0 ? -5 : 5}px) rotate(${index === 0 ? -3 : 3}deg)`, opacity: 1, offset: .24 },
+        { transform: `translateX(${shift}px) scale(.88)`, opacity: 0 },
+      ], { ...motion, fill: "forwards" });
+    });
+    mergeAnimations = running;
+    await Promise.allSettled(running.map((animation) => animation.finished));
+    if (mergeAnimations !== running) return;
+    mergeStage.classList.add("merged");
+    running.forEach((animation) => animation.cancel());
+    output.animate([
+      { opacity: 0, transform: "translateY(5px) scale(.94)" },
+      { opacity: 1, transform: "none" },
+    ], { duration: 270, easing: "cubic-bezier(.2,.75,.25,1)" });
+  }
+  mergeStage.classList.add("merged");
+  mergeButton.textContent = "Replay merge";
+  mergeResult.textContent = "Demo result: trip-packet.pdf combines the two sample files in order.";
 });
 fileDemo.querySelector(".file-resize-form").addEventListener("submit", (event) => {
   event.preventDefault();
